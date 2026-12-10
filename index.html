@@ -38,6 +38,10 @@
     }
     a { color: inherit; }
     button { font: inherit; }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 4px;
+    }
     .noise {
       position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .12;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
@@ -154,13 +158,37 @@
     .reveal.visible { opacity: 1; transform: translateY(0); }
     .delay-1 { transition-delay: .12s; } .delay-2 { transition-delay: .22s; }
     @keyframes orbit { to { transform: rotate(360deg); } }
+    /* Responsive layout: laptop, tablet, mobile and narrow phones */
+    @media (max-width: 1024px) {
+      :root { --max: 960px; }
+      .container { width: min(var(--max), calc(100% - 44px)); }
+      .nav-links { gap: 22px; }
+      .intro-grid { gap: 48px; }
+      .section { padding: 96px 0; }
+      .service-card { padding: 26px; }
+    }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
       .reveal { opacity: 1; transform: none; }
+    }
+    @media (max-width: 900px) and (min-width: 761px) {
+      .section-head { align-items: flex-start; }
+      .section-head p { max-width: 300px; }
+      .approach-grid { grid-template-columns: repeat(2, 1fr); }
+      .approach-item:nth-child(2) { border-right: 0; padding-right: 0; }
+      .approach-item:nth-child(3) { grid-column: 1 / -1; padding: 26px 0 0; border-right: 0; border-top: 1px solid var(--line); }
     }
     @media (max-width: 760px) {
       .container { width: min(100% - 36px, var(--max)); }
       .nav-wrap { min-height: 70px; }
+      .menu-toggle { min-width: 48px; min-height: 44px; }
+      .nav-links a { display: block; padding: 7px 0; font-size: 11px; }
+      .nav-links .nav-cta { padding: 13px 16px; }
       .menu-toggle { display: block; }
       .nav-links {
         display: none; position: absolute; top: 70px; left: 0; right: 0; padding: 22px 24px 26px;
@@ -168,8 +196,11 @@
       }
       .nav-links.open { display: flex; }
       .nav-links .nav-cta { text-align: center; }
-      .hero { min-height: 690px; padding: 90px 0 70px; }
+      .hero { min-height: min(690px, calc(100svh - 70px)); padding: clamp(72px, 13vw, 90px) 0 70px; }
       .hero::after { width: 95vw; right: -45%; top: 20%; }
+      h1 { font-size: clamp(48px, 10vw, 76px); }
+      .hero-copy { font-size: 14px; }
+      .hero-note { font-size: 9px; letter-spacing: .08em; }
       .hero-note { margin-top: 55px; }
       .section { padding: 82px 0; }
       .section-head { display: block; margin-bottom: 34px; }
@@ -182,12 +213,48 @@
       .approach-item, .approach-item + .approach-item { padding: 24px 0; border-right: 0; border-bottom: 1px solid var(--line); }
       .approach-item:last-child { border-bottom: 0; }
     }
-    @media (max-width: 420px) {
-      .brand-name { font-size: 12px; }
-      .brand-tag { font-size: 8px; }
-      .hero h1 { font-size: 54px; }
-      .actions .button { width: 100%; }
-      .service-bottom { align-items: flex-start; flex-direction: column; }
+    @media (max-width: 480px) {
+      .container { width: calc(100% - 32px); }
+      .brand { gap: 9px; }
+      .brand-mark { width: 34px; height: 34px; }
+      .brand-name { font-size: 11px; letter-spacing: .17em; }
+      .brand-tag { font-size: 7px; letter-spacing: .08em; }
+      .hero { min-height: auto; padding: 82px 0 58px; }
+      .hero-kicker { gap: 9px; font-size: 9px; letter-spacing: .12em; }
+      .hero-kicker::before { width: 25px; }
+      h1, .hero h1 { font-size: clamp(43px, 12vw, 56px); }
+      .hero-copy { margin: 23px 0 27px; font-size: 13px; line-height: 1.8; }
+      .actions { gap: 10px; }
+      .actions .button { width: 100%; min-height: 48px; padding-inline: 14px; font-size: 10px; }
+      .hero-note { margin-top: 42px; font-size: 8px; }
+      .section { padding: 68px 0; }
+      .section-head h2 { font-size: clamp(34px, 9vw, 46px); }
+      .intro-grid { gap: 22px; }
+      .intro-mark { font-size: 88px; }
+      .intro-copy { font-size: 16px; }
+      .service-card { min-height: 0; padding: 23px 20px; }
+      .service-top { margin-bottom: 34px; }
+      .service-card h3 { font-size: 20px; }
+      .service-card p { font-size: 12px; }
+      .service-bottom { align-items: flex-start; flex-direction: column; gap: 12px; }
+      .approach-item, .approach-item + .approach-item { padding: 22px 0; }
+      .contact-panel { padding: 28px 21px; }
+      .contact-panel h2 { font-size: clamp(38px, 10vw, 52px); }
+      .contact-panel p { font-size: 13px; }
+      .footer-inner { flex-direction: column; gap: 8px; font-size: 9px; }
+    }
+    @media (max-width: 360px) {
+      .container { width: calc(100% - 28px); }
+      .brand-name { font-size: 10px; }
+      .brand-tag { font-size: 6px; }
+      .menu-toggle { padding: 8px 9px; font-size: 12px; }
+      h1, .hero h1 { font-size: 42px; }
+      .hero-kicker { font-size: 8px; }
+      .service-card { padding: 20px 17px; }
+      .service-number { font-size: 10px; }
+    }
+    @media (hover: none) {
+      .service-card:hover, .button:hover { transform: none; box-shadow: none; }
     }
   </style>
 </head>
@@ -199,7 +266,7 @@
         <span class="brand-mark"><span>ET</span></span>
         <span><span class="brand-name">EVERIA TECH</span><span class="brand-tag">DIGITAL • SECURITY • DESIGN</span></span>
       </a>
-      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks">MENU +</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open navigation menu">MENU +</button>
       <nav class="nav-links" id="navLinks" aria-label="Main navigation">
         <a href="#about">About</a><a href="#services">Services</a><a href="#approach">Our approach</a><a class="nav-cta" href="#contact">Start a project ↗</a>
       </nav>
@@ -271,7 +338,7 @@
           <p>Clear communication and considered execution at every stage. No unnecessary complexity — just solutions shaped around the brief.</p>
         </div>
         <div class="approach-grid">
-          <article class="approach-item reveal"><span class="eyebrow">01 / Understand</span><h3>Listen first</h3><p>We begin by understanding your needs, goals and the problem you want to solve step by step.</p></article>
+          <article class="approach-item reveal"><span class="eyebrow">01 / Understand</span><h3>Listen first</h3><p>We begin by understanding your needs, goals and the problem you want to solve.</p></article>
           <article class="approach-item reveal delay-1"><span class="eyebrow">02 / Create</span><h3>Make it purposeful</h3><p>We shape a practical solution with attention to usability, detail and your identity.</p></article>
           <article class="approach-item reveal delay-2"><span class="eyebrow">03 / Refine</span><h3>Finish with care</h3><p>We review the details, communicate clearly and help you take the next step.</p></article>
         </div>
@@ -304,12 +371,21 @@
       const isOpen = navLinks.classList.toggle('open');
       menuToggle.setAttribute('aria-expanded', String(isOpen));
       menuToggle.textContent = isOpen ? 'CLOSE −' : 'MENU +';
+      menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
     });
-    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    const closeMenu = () => {
       navLinks.classList.remove('open');
       menuToggle.setAttribute('aria-expanded', 'false');
       menuToggle.textContent = 'MENU +';
-    }));
+      menuToggle.setAttribute('aria-label', 'Open navigation menu');
+    };
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeMenu();
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 760) closeMenu();
+    });
     document.getElementById('year').textContent = new Date().getFullYear();
 
     const revealObserver = new IntersectionObserver(entries => {
@@ -324,4 +400,3 @@
   </script>
 </body>
 </html>
-
